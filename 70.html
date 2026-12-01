@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Темірбек Жүргенов атындағы №70 мектеп-лицей | Астана қаласы</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#F0F4FA',
+              100: '#DCE6F4',
+              200: '#B9CCE8',
+              700: '#163E7A',
+              800: '#0F2C59',
+              900: '#0A1E3E',
+              950: '#061329',
+            },
+            gold: {
+              100: '#FBF4DE',
+              400: '#DFB645',
+              500: '#C59B27',
+              600: '#A6801B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Вкладкалар ауысқандағы плавный анимация */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Слайдердің плавный ауысуы */
+    .carousel-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+      touch-action: pan-y;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Жоғарғы мәзірдің көлденең сырғымасы (мобильді құрылғылар үшін) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen selection:bg-gold-500 selection:text-white">
+
+  <!-- ==================== ЖОҒАРҒЫ НАВИГАЦИЯ (HEADER & TABS) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Мектеп эмблемасы және атауы -->
+        <button
+          type="button"
+          onclick="switchTab('about')"
+          class="flex items-center gap-3 text-left group focus:outline-none shrink-0"
+          aria-label="Басты бетке өту"
+        >
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 shadow-md ring-2 ring-gold-500/40 group-hover:ring-gold-500 transition-all overflow-hidden flex items-center justify-center shrink-0">
+            <img
+              src="C:\Users\lenov\Music\images (1).png"
+              alt="Темірбек Жүргенов атындағы №70 мектеп-лицей эмблемасы"
+              class="w-full h-full object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/120x120/0F2C59/C59B27?text=№70';"
+            />
+          </div>
+          <div>
+            <span class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gold-600">
+              Астана қаласы
+            </span>
+            <span class="block font-display font-extrabold text-sm sm:text-base lg:text-lg text-navy-900 leading-tight">
+              Темірбек Жүргенов атындағы №70 мектеп-лицей
+            </span>
+          </div>
+        </button>
+
+        <!-- Десктоп мәзір (Жеке вкладкалар) -->
+        <nav class="hidden xl:flex items-center gap-1.5" aria-label="Негізгі мәзір">
+          <button type="button" data-tab="about" onclick="switchTab('about')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+            <i class="fa-solid fa-school mr-1.5 text-xs"></i>Мектеп туралы
+          </button>
+          <button type="button" data-tab="academy" onclick="switchTab('academy')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+            <i class="fa-solid fa-graduation-cap mr-1.5 text-xs"></i>Академия сыныптары
+          </button>
+          <button type="button" data-tab="schedule" onclick="switchTab('schedule')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+            <i class="fa-regular fa-clock mr-1.5 text-xs"></i>Сабақ уақыты
+          </button>
+          <button type="button" data-tab="rules" onclick="switchTab('rules')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+            <i class="fa-solid fa-shirt mr-1.5 text-xs"></i>Мектеп ережесі
+          </button>
+          <button type="button" data-tab="news" onclick="switchTab('news')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+            <i class="fa-regular fa-newspaper mr-1.5 text-xs"></i>Жаңалықтар
+          </button>
+          <button type="button" data-tab="contact" onclick="switchTab('contact')" class="nav-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+            <i class="fa-solid fa-phone-volume mr-1.5 text-xs"></i>Байланыс
+          </button>
+        </nav>
+
+        <!-- Мобильді мәзір батырмасы -->
+        <button
+          type="button"
+          id="mobileMenuToggle"
+          onclick="toggleMobileMenu()"
+          class="xl:hidden p-3 rounded-xl bg-navy-50 text-navy-900 hover:bg-navy-100 focus:outline-none transition-colors"
+          aria-label="Мәзірді ашу"
+        >
+          <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+
+      <!-- Планшеттер мен телефондарға арналған жылдам вкладкалар жолағы -->
+      <div class="xl:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 pt-1 border-t border-slate-100">
+        <button type="button" data-tab="about" onclick="switchTab('about')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          Мектеп туралы
+        </button>
+        <button type="button" data-tab="academy" onclick="switchTab('academy')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          Академия сыныптары
+        </button>
+        <button type="button" data-tab="schedule" onclick="switchTab('schedule')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          Сабақ уақыты
+        </button>
+        <button type="button" data-tab="rules" onclick="switchTab('rules')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          Мектеп ережесі
+        </button>
+        <button type="button" data-tab="news" onclick="switchTab('news')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          Жаңалықтар
+        </button>
+        <button type="button" data-tab="contact" onclick="switchTab('contact')" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+          Байланыс
+        </button>
+      </div>
+    </div>
+
+    <!-- Ашылмалы мобильді мәзір -->
+    <div id="mobileDropdown" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-3 shadow-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" data-tab="about" onclick="switchTab('about'); toggleMobileMenu(false)" class="nav-btn text-left px-4 py-3 rounded-xl text-sm font-semibold">
+          <i class="fa-solid fa-school w-5 text-gold-600"></i> Мектеп туралы
+        </button>
+        <button type="button" data-tab="academy" onclick="switchTab('academy'); toggleMobileMenu(false)" class="nav-btn text-left px-4 py-3 rounded-xl text-sm font-semibold">
+          <i class="fa-solid fa-graduation-cap w-5 text-gold-600"></i> Академия сыныптары
+        </button>
+        <button type="button" data-tab="schedule" onclick="switchTab('schedule'); toggleMobileMenu(false)" class="nav-btn text-left px-4 py-3 rounded-xl text-sm font-semibold">
+          <i class="fa-regular fa-clock w-5 text-gold-600"></i> Сабақ уақыты
+        </button>
+        <button type="button" data-tab="rules" onclick="switchTab('rules'); toggleMobileMenu(false)" class="nav-btn text-left px-4 py-3 rounded-xl text-sm font-semibold">
+          <i class="fa-solid fa-shirt w-5 text-gold-600"></i> Мектеп ережесі
+        </button>
+        <button type="button" data-tab="news" onclick="switchTab('news'); toggleMobileMenu(false)" class="nav-btn text-left px-4 py-3 rounded-xl text-sm font-semibold">
+          <i class="fa-regular fa-newspaper w-5 text-gold-600"></i> Жаңалықтар
+        </button>
+        <button type="button" data-tab="contact" onclick="switchTab('contact'); toggleMobileMenu(false)" class="nav-btn text-left px-4 py-3 rounded-xl text-sm font-semibold">
+          <i class="fa-solid fa-phone-volume w-5 text-gold-600"></i> Байланыс
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== НЕГІЗГІ КОНТЕНТ АЛАҢЫ (ВКЛАДКАЛАР) ==================== -->
+  <main class="flex-grow">
+
+    <!-- ========================================================================
+         1-ВКЛАДКА: МЕКТЕП ТУРАЛЫ (Тарихы + Директор үндеуі)
+         ======================================================================== -->
+    <section id="tab-about" class="tab-panel active">
+      <!-- Басты баннер (Hero) -->
+      <div class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#C59B27_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+          <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+            <!-- Үлкен ресми эмблема -->
+            <div class="w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-white p-3 shadow-2xl ring-4 ring-gold-500/70 shrink-0 flex items-center justify-center">
+              <img
+                src="C:\Users\lenov\Music\images (1).png"
+                alt="Темірбек Жүргенов атындағы №70 мектеп-лицей эмблемасы"
+                class="w-full h-full object-contain"
+                onerror="this.onerror=null; this.src='https://placehold.co/240x240/0F2C59/C59B27?text=№70+ЛИЦЕЙ';"
+              />
+            </div>
+
+            <!-- Мектеп атауы және қысқаша сипаттама -->
+            <div class="text-center lg:text-left space-y-4">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-400/40 text-gold-400 text-xs sm:text-sm font-semibold">
+                <i class="fa-solid fa-award"></i>
+                <span>Біз — бір командамыз! Бір мектеп — бір мақсат!</span>
+              </div>
+              <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl leading-tight">
+                Темірбек Жүргенов атындағы <span class="text-gold-400">№70 мектеп-лицей</span>
+              </h1>
+              <p class="text-slate-200 text-base sm:text-lg max-w-3xl leading-relaxed">
+                Елордамыз Астана қаласының Алматы ауданында орналасқан, терең білім мен ұлттық тәрбиені ұштастырған заманауи лицей бағытындағы білім ордасы.
+              </p>
+              <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-3">
+                <button type="button" onclick="switchTab('academy')" class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-sm shadow-lg transition-all">
+                  Академия сыныптары <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+                <button type="button" onclick="switchTab('schedule')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm transition-all">
+                  Сабақ уақыты мен кестесі
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Мектеп тарихы және негізгі көрсеткіштер -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-10">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-11 h-11 rounded-2xl bg-navy-800 text-gold-400 flex items-center justify-center text-lg shadow">
+              <i class="fa-solid fa-landmark"></i>
+            </span>
+            <div>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">
+                Мектеп тарихы мен құрылуы
+              </h2>
+              <p class="text-sm text-slate-500">Білім мен тәрбиенің алтын ұясы</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <div class="lg:col-span-2 space-y-4 text-slate-700 leading-relaxed text-base">
+              <p>
+                Астана қаласы әкімдігінің <strong>«Темірбек Жүргенов атындағы №70 мектеп-лицей»</strong> коммуналдық мемлекеттік мекемесі <strong>2012 жылы</strong> елорданың қарқынды дамып келе жатқан Алматы ауданында өз есігін айқара ашты.
+              </p>
+              <p>
+                Білім ордасына қазақ руханияты мен ағарту ісінің көрнекті мемлекет және қоғам қайраткері <strong>Темірбек Қараұлы Жүргеновтің</strong> есімі берілген. Мектеп ашылған күннен бастап оқушыларға сапалы білім, саналы тәрбие беруді, дарынды жастардың зияткерлік және шығармашылық әлеуетін дамытуды басты мақсат етіп келеді.
+              </p>
+              <p>
+                Бүгінде №70 мектеп-лицейінде жаратылыстану-математикалық және қоғамдық-гуманитарлық бағыттар тереңдетіліп оқытылады. Сонымен қатар 1–6 сыныптар аралығында сингапурлық әдістеме мен STEM-технологияларға негізделген арнайы <strong>Академия сыныптары</strong> табысты жұмыс істейді.
+              </p>
+            </div>
+
+            <!-- Статистика карточкалары -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-navy-50 rounded-2xl p-5 border border-navy-100 text-center">
+                <span class="block font-display font-black text-3xl text-navy-800">2012</span>
+                <span class="block text-xs sm:text-sm font-semibold text-slate-600 mt-1">Құрылған жылы</span>
+              </div>
+              <div class="bg-gold-100/70 rounded-2xl p-5 border border-gold-400/30 text-center">
+                <span class="block font-display font-black text-3xl text-gold-600">1–11</span>
+                <span class="block text-xs sm:text-sm font-semibold text-slate-600 mt-1">Оқу сыныптары</span>
+              </div>
+              <div class="bg-gold-100/70 rounded-2xl p-5 border border-gold-400/30 text-center">
+                <span class="block font-display font-black text-3xl text-gold-600">2</span>
+                <span class="block text-xs sm:text-sm font-semibold text-slate-600 mt-1">Оқу ауысымы</span>
+              </div>
+              <div class="bg-navy-50 rounded-2xl p-5 border border-navy-100 text-center">
+                <span class="block font-display font-black text-3xl text-navy-800">100%</span>
+                <span class="block text-xs sm:text-sm font-semibold text-slate-600 mt-1">Заманауи жабдықтау</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Мектеп директорының үндеуі -->
+        <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+          <div class="bg-gradient-to-r from-navy-900 to-navy-800 px-6 sm:px-10 py-5 flex items-center gap-3">
+            <i class="fa-solid fa-quote-left text-gold-400 text-2xl"></i>
+            <h2 class="font-display font-extrabold text-lg sm:text-2xl text-white">
+              Мектеп директорының үндеуі
+            </h2>
+          </div>
+
+          <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Директор фотосуреті -->
+            <div class="lg:col-span-4 flex flex-col items-center text-center">
+              <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden shadow-xl ring-4 ring-gold-500/30 bg-slate-100">
+                <img
+                  src="C:\Users\lenov\Music\БГП.jpg"
+                  alt="Мектеп директоры Байменова Гулжамал Пердебаевна"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.onerror=null; this.src='https://placehold.co/400x400/0F2C59/FFFFFF?text=Директор';"
+                />
+              </div>
+              <div class="mt-4">
+                <h3 class="font-display font-extrabold text-lg text-navy-900">
+                  Байменова Гулжамал Пердебаевна
+                </h3>
+                <span class="inline-block mt-1 px-3.5 py-1 rounded-full bg-navy-50 text-navy-800 text-xs font-bold">
+                  Мектеп директоры
+                </span>
+              </div>
+            </div>
+
+            <!-- Ресми үндеу мәтіні -->
+            <div class="lg:col-span-8 bg-slate-50/90 rounded-2xl p-6 sm:p-8 border border-slate-200/70 space-y-4 text-slate-800 leading-relaxed text-base">
+              <p class="font-display font-bold text-lg text-navy-900">
+                Құрметті ата-аналар, әріптестер!
+              </p>
+              <p>
+                Жыл сайын біз барлығымыз бірге мектебімізді жақсартып келеміз – білім беру сапалы бола түсуде, ал оқушыларымыз – табысты. Біз үшін аса маңыздысы – сіздердің барлық білім беру үдерістерінен хабардар болып, жетістіктерімізге бірге қуанып, мәселелер жайлы ой бөлісіп, шешу жолдарын ұсынуларыңыз.
+              </p>
+              <p>
+                Осы құжатта сіздер мектебіміз туралы объективті ақпарат алып, пайдалы мәліметтермен таныса аласыздар. Сонымен қатар, бұл ақпарат баласын біздің мектепте оқытып жүрген немесе болашақта осы мектепті таңдауды көздеген ата-аналар үшін де қызықты болады.
+              </p>
+              <div class="space-y-2">
+                <p class="font-semibold text-navy-900">
+                  Біз ұсынып жатқан ашық есеп келесі ақпараттарды қамтиды:
+                </p>
+                <ul class="space-y-1.5 pl-2">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-gold-600 font-bold">—</span>
+                    <span>Білім беру үдерісін ұйымдастырудың ерекшеліктері;</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-gold-600 font-bold">—</span>
+                    <span>Мектеп инфрақұрылымы;</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-gold-600 font-bold">—</span>
+                    <span>Нәтижелер мен жетістіктер;</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <p class="text-sm text-slate-500">Құрметпен,</p>
+                  <p class="font-display font-bold text-navy-900">
+                    Мектеп директоры Байменова Гулжамал Пердебаевна
+                  </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-600">
+                  <i class="fa-solid fa-circle-check"></i> Ресми үндеу
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         2-ВКЛАДКА: АКАДЕМИЯ СЫНЫПТАРЫ (1-6 параллельдер, 11 бағыт)
+         ======================================================================== -->
+    <section id="tab-academy" class="tab-panel">
+      <!-- Тақырып бөлімі -->
+      <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-3xl">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                1–6 параллельдер
+              </span>
+              <h1 class="font-display font-extrabold text-2xl sm:text-4xl">
+                Академия сыныптары туралы
+              </h1>
+              <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+                Біздің мектепте Академия сыныптары <strong>1–6 параллельдерінде</strong> оқиды. Оқыту уақыты таңғы <strong>8:00-ден 17:35-ке</strong> дейін созылады. Оқушыларға арналған бағдарлама әртүрлі пәндерді қамтиды, соның ішінде:
+              </p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 shrink-0 text-center">
+              <div class="text-gold-400 text-2xl mb-1"><i class="fa-regular fa-clock"></i></div>
+              <div class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Толық күн режимі</div>
+              <div class="font-display font-black text-2xl text-white mt-0.5">08:00 — 17:35</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 бағыт карточкалары -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 1. Сингапурлық оқыту жүйесі -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-lightbulb text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Сингапурлық оқыту жүйесі</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Оқушылардың белсенді қатысуын, критикалық ойлауды және өз бетімен жұмыс істеуді ынталандыратын білім беру тәсілі. Бұл әдіс оқушыларға өз білімдерін тереңдетуге және нақты өмірде қолдануға мүмкіндік береді.
+            </p>
+          </div>
+
+          <!-- 2. Сингапурлық математика -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-calculator text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Сингапурлық математика</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Дүние жүзі бойынша танымал әдіс, оқушыларға логикалық ойлауды, проблемаларды шешуді және математикалық дағдыларды дамытуға көмектеседі.
+            </p>
+          </div>
+
+          <!-- 3. Ағылшын тілі -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-language text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Ағылшын тілі</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Коммуникациялық дағдыларды дамыту және тіл біліміне негізделген.
+            </p>
+          </div>
+
+          <!-- 4. Science -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-flask text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Science</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Ғылыми түсініктер мен эксперименттік дағдыларды игеруге бағытталған.
+            </p>
+          </div>
+
+          <!-- 5. Робототехника -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-robot text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Робототехника</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Оқушылардың техникалық ойлау қабілетін арттыру үшін практикалық жобалар мен тапсырмалар.
+            </p>
+          </div>
+
+          <!-- 6. Шахмат -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-chess-knight text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Шахмат</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Стратегиялық ойлауды және шешім қабылдауды дамыту.
+            </p>
+          </div>
+
+          <!-- 7. Каратэ -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-medal text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Каратэ</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Физикалық шынығу мен тәртіпті меңгеру.
+            </p>
+          </div>
+
+          <!-- 8. Хореография -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-person-running text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Хореография</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Дене мәдениетін қалыптастыру мен шығармашылық қабілеттерді дамыту.
+            </p>
+          </div>
+
+          <!-- 9. STEM -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-atom text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">STEM</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Ғылым, технология, инженерия және математика саласындағы білімдерін тереңдету.
+            </p>
+          </div>
+
+          <!-- 10. Вокал -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-microphone-lines text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Вокал</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Музыкалық дағдыларды дамыту және өз дауыстарын сенімді түрде пайдалануға үйрету.
+            </p>
+          </div>
+
+          <!-- 11. Драма -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 transition-all md:col-span-2 lg:col-span-2">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-masks-theater text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Драма</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Шығармашылық қабілеттерді дамыту, сахнада өзін-өзі көрсету және командада жұмыс істеу дағдыларын қалыптастыру.
+            </p>
+          </div>
+        </div>
+
+        <!-- Қорытынды үндеу плашкасы -->
+        <div class="bg-gradient-to-r from-gold-500 to-gold-400 rounded-3xl p-6 sm:p-8 shadow-lg text-navy-950 flex flex-col sm:flex-row items-center gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl shrink-0">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="font-display font-bold text-base sm:text-xl leading-snug text-center sm:text-left">
+            Біздің Академия сыныптарында білім алу – бұл тек оқу ғана емес, сонымен қатар тұлғалық даму мен қызықты тәжірибе жинақтау мүмкіндігі!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3-ВКЛАДКА: САБАҚ УАҚЫТЫ (1 және 2 ауысым + EduPage & BilimClass сілтемелері)
+         ======================================================================== -->
+    <section id="tab-schedule" class="tab-panel">
+      <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+            Оқу режимі
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl">
+            Сабақ уақыты және қоңырау кестесі
+          </h1>
+          <p class="text-slate-200 mt-2 max-w-2xl text-base">
+            Мектепте оқу үдерісі екі ауысымда ұйымдастырылған. Төменде 1-ші және 2-ші ауысым сабақтарының басталу және аяқталу уақыты көрсетілген.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <!-- 1-ауысым және 2-ауысым кестелері -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- 1-ші ауысым -->
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-emerald-600 px-6 py-5 text-white flex items-center justify-between">
+              <div>
+                <h2 class="font-display font-extrabold text-xl">1-ші ауысым</h2>
+                <p class="text-emerald-100 text-xs font-medium mt-0.5">08:00-де басталып, 14:05-те аяқталады</p>
+              </div>
+              <span class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-sun"></i>
+              </span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              <div class="flex items-center justify-between px-6 py-4 bg-emerald-50/40">
+                <span class="font-bold text-navy-900">1-сабақ</span>
+                <span class="font-display font-bold text-emerald-700 text-base sm:text-lg">08:00 — 08:45</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4">
+                <span class="font-bold text-navy-900">2-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">08:50 — 09:35</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4 bg-emerald-50/40">
+                <span class="font-bold text-navy-900">3-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">09:50 — 10:35</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4">
+                <span class="font-bold text-navy-900">4-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">10:40 — 11:25</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4 bg-emerald-50/40">
+                <span class="font-bold text-navy-900">5-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">11:40 — 12:25</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4">
+                <span class="font-bold text-navy-900">6-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">12:30 — 13:15</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4 bg-emerald-50/60">
+                <span class="font-bold text-navy-900">7-сабақ</span>
+                <span class="font-display font-bold text-emerald-700 text-base sm:text-lg">13:20 — 14:05</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-ші ауысым -->
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-rose-600 px-6 py-5 text-white flex items-center justify-between">
+              <div>
+                <h2 class="font-display font-extrabold text-xl">2-ші ауысым</h2>
+                <p class="text-rose-100 text-xs font-medium mt-0.5">14:00-де басталып, 20:00-де аяқталады</p>
+              </div>
+              <span class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-cloud-sun"></i>
+              </span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              <div class="flex items-center justify-between px-6 py-4 bg-rose-50/40">
+                <span class="font-bold text-navy-900">1-сабақ</span>
+                <span class="font-display font-bold text-rose-700 text-base sm:text-lg">14:00 — 14:45</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4">
+                <span class="font-bold text-navy-900">2-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">14:50 — 15:35</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4 bg-rose-50/40">
+                <span class="font-bold text-navy-900">3-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">15:50 — 16:35</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4">
+                <span class="font-bold text-navy-900">4-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">16:40 — 17:25</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4 bg-rose-50/40">
+                <span class="font-bold text-navy-900">5-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">17:40 — 18:25</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4">
+                <span class="font-bold text-navy-900">6-сабақ</span>
+                <span class="font-display font-bold text-slate-800 text-base sm:text-lg">18:30 — 19:15</span>
+              </div>
+              <div class="flex items-center justify-between px-6 py-4 bg-rose-50/60">
+                <span class="font-bold text-navy-900">7-сабақ</span>
+                <span class="font-display font-bold text-rose-700 text-base sm:text-lg">19:15 — 20:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ресми қоңырау кестесінің түпнұсқа суреті және EduPage + BilimClass сілтемелері -->
+        <div class="bg-white rounded-3xl shadow-md border border-slate-200/90 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm max-w-xs w-full bg-white p-2">
+              <img
+                src="c:\Users\lenov\Music\images.png"
+                alt="1 және 2 ауысым қоңырау кестесі"
+                class="w-full h-auto rounded-xl"
+                onerror="this.onerror=null; this.src='https://placehold.co/360x480/F0F4FA/0F2C59?text=Қоңырау+кестесі';"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-navy-50 text-navy-800 text-xs font-bold">
+              <i class="fa-solid fa-calendar-days text-gold-500"></i>
+              <span>Барлық сыныптардың толық сабақ кестесі мен бағалар жүйесі</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900">
+              Сабақ кестесі туралы
+            </h3>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Мектептегі барлық сыныптардың, мұғалімдердің және кабинеттердің толық сабақ кестесі ресми <strong>EduPage</strong> электрондық жүйесінде орналасқан. Өз сыныбыңыздың өзекті кестесін төмендегі сілтеме арқылы ашып көре аласыз:
+            </p>
+            <div class="pt-1 space-y-2">
+              <a
+                href="https://70school-lyceum.edupage.org/timetable/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-base shadow-lg shadow-navy-800/20 transition-all hover:-translate-y-0.5"
+              >
+                <i class="fa-solid fa-up-right-from-square text-gold-400"></i>
+                <span>Сабақ кестесін ашу (EduPage)</span>
+              </a>
+              <p class="text-xs text-slate-400 break-all">
+                Тікелей сілтеме: <a href="https://70school-lyceum.edupage.org/timetable/" target="_blank" rel="noopener noreferrer" class="underline hover:text-navy-700">https://70school-lyceum.edupage.org/timetable/</a>
+              </p>
+            </div>
+
+            <!-- Бағалар туралы (BilimClass) -->
+            <div class="pt-5 mt-5 border-t border-slate-200/80 space-y-3">
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-gold-100 text-gold-600 flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-star"></i>
+                </span>
+                <span>Бағалар туралы</span>
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Оқушылардың электронды күнделігі, ағымдағы және тоқсандық бағалары, сондай-ақ үй тапсырмалары ресми <strong>BilimClass</strong> білім беру платформасында қолжетімді:
+              </p>
+              <div class="pt-1 space-y-2">
+                <a
+                  href="https://www.bilimclass.kz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-base shadow-lg shadow-gold-500/20 transition-all hover:-translate-y-0.5"
+                >
+                  <i class="fa-solid fa-book-open-reader text-navy-900"></i>
+                  <span>Бағалар туралы (BilimClass)</span>
+                  <i class="fa-solid fa-up-right-from-square text-xs text-navy-900"></i>
+                </a>
+                <p class="text-xs text-slate-400 break-all">
+                  Тікелей сілтеме: <a href="https://www.bilimclass.kz/" target="_blank" rel="noopener noreferrer" class="underline hover:text-navy-700">https://www.bilimclass.kz/</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4-ВКЛАДКА: МЕКТЕП ЕРЕЖЕСІ (Мектеп формасы мен ережесі біртұтас слайдерде)
+         ======================================================================== -->
+    <section id="tab-rules" class="tab-panel">
+      <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+            Бірыңғай мектеп формасы және ішкі тәртіп
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl">
+            Мектеп ережесі
+          </h1>
+          <p class="text-slate-200 mt-2 max-w-3xl text-base">
+            Темірбек Жүргенов атындағы №70 мектеп-лицейінің арнайы тігілген ресми мектеп формасының үлгілері мен бірыңғай талаптары. Суреттер автоматты түрде ауысады, сондай-ақ саусақпен жылжытуға (свайп) немесе басып үлкейтіп көруге болады.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <!-- Интерактивті Авто-слайдер / Карусель -->
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+          <!-- Жоғарғы басқару панелі -->
+          <div class="px-5 sm:px-8 py-4 bg-navy-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-navy-800 text-gold-400 font-display font-bold text-xs sm:text-sm" id="slideCounter">
+                1 / 4
+              </span>
+              <span class="font-bold text-navy-900 text-sm sm:text-base" id="slideCaption">
+                Мектеп формасына қойылатын талаптар және форма кию ережелері (Қазақша)
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="autoplayToggleBtn"
+                onclick="toggleAutoplay()"
+                class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              >
+                <i class="fa-solid fa-pause" id="autoplayIcon"></i>
+                <span id="autoplayLabel">Авто-ауысу қосулы</span>
+              </button>
+              <button
+                type="button"
+                onclick="openZoomModal()"
+                class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              >
+                <i class="fa-solid fa-magnifying-glass-plus text-gold-400"></i>
+                <span>Үлкейтіп оқу</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Слайдер терезесі -->
+          <div class="relative bg-slate-100 overflow-hidden select-none" id="carouselViewport">
+            <div class="carousel-track" id="carouselTrack">
+              <!-- Слайд 1: Қазақша инфографика -->
+              <div class="carousel-slide flex items-center justify-center p-3 sm:p-6">
+                <img
+                  src="C:\Users\lenov\Music\IMG_20261128_120635.jpg"
+                  alt="Бірыңғай мектеп формасы — Біздің стиль, біздің мақтанышымыз! Мектеп формасына қойылатын талаптар"
+                  class="max-h-[75vh] w-auto object-contain rounded-2xl shadow-md cursor-zoom-in"
+                  onclick="openZoomModal()"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x1050/0F2C59/FFFFFF?text=Мектеп+формасы+талаптары';"
+                />
+              </div>
+
+              <!-- Слайд 2: Орысша инфографика -->
+              <div class="carousel-slide flex items-center justify-center p-3 sm:p-6">
+                <img
+                  src="C:\Users\lenov\Music\IMG_20261128_120652.jpg"
+                  alt="Требования к школьной форме — Школа-лицей №70 имени Темирбека Жургенова"
+                  class="max-h-[75vh] w-auto object-contain rounded-2xl shadow-md cursor-zoom-in"
+                  onclick="openZoomModal()"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x1050/0F2C59/FFFFFF?text=Требования+к+школьной+форме';"
+                />
+              </div>
+
+              <!-- Слайд 3: Ұл балалар формасы -->
+              <div class="carousel-slide flex items-center justify-center p-3 sm:p-6">
+                <img
+                  src="C:\Users\lenov\Music\IMG_20261128_120704.jpg"
+                  alt="Ұл балаларға арналған №70 мектеп-лицейдің арнайы ресми формасы"
+                  class="max-h-[75vh] w-auto object-contain rounded-2xl shadow-md cursor-zoom-in"
+                  onclick="openZoomModal()"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x1050/0F2C59/FFFFFF?text=Ұлдар+формасы';"
+                />
+              </div>
+
+              <!-- Слайд 4: Қыз балалар формасы -->
+              <div class="carousel-slide flex items-center justify-center p-3 sm:p-6">
+                <img
+                  src="C:\Users\lenov\Music\IMG_20261128_120716.jpg"
+                  alt="Қыз балаларға арналған №70 мектеп-лицейдің арнайы ресми формасы"
+                  class="max-h-[75vh] w-auto object-contain rounded-2xl shadow-md cursor-zoom-in"
+                  onclick="openZoomModal()"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x1050/0F2C59/FFFFFF?text=Қыздар+формасы';"
+                />
+              </div>
+            </div>
+
+            <!-- Солға / Оңға батырмалары -->
+            <button
+              type="button"
+              onclick="prevSlide()"
+              aria-label="Алдыңғы сурет"
+              class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-navy-900/80 hover:bg-navy-900 text-white shadow-lg flex items-center justify-center transition-all hover:scale-105 focus:outline-none"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button
+              type="button"
+              onclick="nextSlide()"
+              aria-label="Келесі сурет"
+              class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-navy-900/80 hover:bg-navy-900 text-white shadow-lg flex items-center justify-center transition-all hover:scale-105 focus:outline-none"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <!-- Төменгі индикаторлар және миниатюралар (Thumbnails) -->
+          <div class="p-4 sm:p-6 bg-white border-t border-slate-200">
+            <div class="grid grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+              <button type="button" onclick="goToSlide(0)" class="thumb-btn group relative rounded-xl overflow-hidden border-2 transition-all aspect-[3/4] bg-slate-100">
+                <img src="C:\Users\lenov\Music\IMG_20261128_120635.jpg" alt="1-бет" class="w-full h-full object-cover object-top" />
+                <span class="absolute bottom-1 inset-x-1 bg-navy-900/80 text-white text-[10px] sm:text-xs font-bold py-0.5 rounded text-center">Талаптар (KZ)</span>
+              </button>
+              <button type="button" onclick="goToSlide(1)" class="thumb-btn group relative rounded-xl overflow-hidden border-2 transition-all aspect-[3/4] bg-slate-100">
+                <img src="C:\Users\lenov\Music\IMG_20261128_120652.jpg" alt="2-бет" class="w-full h-full object-cover object-top" />
+                <span class="absolute bottom-1 inset-x-1 bg-navy-900/80 text-white text-[10px] sm:text-xs font-bold py-0.5 rounded text-center">Талаптар (RU)</span>
+              </button>
+              <button type="button" onclick="goToSlide(2)" class="thumb-btn group relative rounded-xl overflow-hidden border-2 transition-all aspect-[3/4] bg-slate-100">
+                <img src="C:\Users\lenov\Music\IMG_20261128_120704.jpg" alt="3-бет" class="w-full h-full object-cover object-top" />
+                <span class="absolute bottom-1 inset-x-1 bg-navy-900/80 text-white text-[10px] sm:text-xs font-bold py-0.5 rounded text-center">Ұлдар үлгісі</span>
+              </button>
+              <button type="button" onclick="goToSlide(3)" class="thumb-btn group relative rounded-xl overflow-hidden border-2 transition-all aspect-[3/4] bg-slate-100">
+                <img src="C:\Users\lenov\Music\IMG_20261128_120716.jpg" alt="4-бет" class="w-full h-full object-cover object-top" />
+                <span class="absolute bottom-1 inset-x-1 bg-navy-900/80 text-white text-[10px] sm:text-xs font-bold py-0.5 rounded text-center">Қыздар үлгісі</span>
+              </button>
+            </div>
+            <p class="text-center text-xs text-slate-500 mt-3">
+              <i class="fa-solid fa-hand-pointer mr-1 text-gold-600"></i> Барлық суреттерді көру үшін солға/оңға свайп жасаңыз немесе суретті басып үлкейтіңіз
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5-ВКЛАДКА: ЖАҢАЛЫҚТАР (70 NEWS журналы + Қауіпсіздік + Буллингқа жол жоқ)
+         ======================================================================== -->
+    <section id="tab-news" class="tab-panel">
+      <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+            Мектеп тынысы
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl">
+            Мектеп жаңалықтары мен басылымдар
+          </h1>
+          <p class="text-slate-200 mt-2 max-w-2xl text-base">
+            №70 мектеп-лицейінің ресми «70 NEWS» журналы және оқушылар қауіпсіздігіне арналған өзекті бейнематериалдар.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+
+          <!-- 1-ЖАҢАЛЫҚ: 70 NEWS ЖУРНАЛЫ (Жүктелген суретпен + сілтемемен) -->
+          <a
+            href="https://sl70.edu.kz/70news/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white rounded-3xl shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-gold-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+          >
+            <div>
+              <div class="relative h-80 bg-slate-100 overflow-hidden border-b border-slate-200">
+                <img
+                  src="C:\Users\lenov\Music\Снимок-экрана-2025-06-18-180153.png"
+                  alt="70 NEWS мектепішілік ақпараттық-танымдық журнал 2025 жыл №4"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.onerror=null; this.src='Снимок-экрана-2025-06-18-180153.png';"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold shadow">
+                  Мектеп журналы • №4
+                </span>
+              </div>
+              <div class="p-6">
+                <h2 class="font-display font-extrabold text-xl text-navy-900 group-hover:text-navy-700 mb-2">
+                  «70 NEWS» ақпараттық-танымдық журналы
+                </h2>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  Мектепішілік маңызды іс-шаралар, оқушылар мен ұстаздардың жетістіктері, сұхбаттар мен танымдық мақалалар жинақталған ресми журналды оқу үшін басыңыз.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between text-navy-800 font-bold text-sm">
+              <span class="group-hover:underline">Журналды толық оқу</span>
+              <span class="w-9 h-9 rounded-full bg-navy-50 group-hover:bg-gold-500 group-hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </span>
+            </div>
+          </a>
+
+          <!-- 2-ЖАҢАЛЫҚ: ҚАУІПСІЗДІК ЕРЕЖЕЛЕРІ (Графикалық обложка-иллюстрациямен) -->
+          <a
+            href="https://www.instagram.com/qazaqstantv/reel/DZHFeVJIM5Q/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white rounded-3xl shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-gold-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+          >
+            <div>
+              <div class="relative h-80 bg-gradient-to-br from-sky-900 via-navy-900 to-emerald-900 overflow-hidden border-b border-slate-200">
+                <!-- SVG Арнайы графикалық мұқаба (Қауіпсіздік ережелері) -->
+                <svg viewBox="0 0 600 400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="safetyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#072240" />
+                      <stop offset="55%" stop-color="#0E4A7B" />
+                      <stop offset="100%" stop-color="#0B6E68" />
+                    </linearGradient>
+                    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FBBF24" />
+                      <stop offset="100%" stop-color="#D97706" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="400" fill="url(#safetyBg)" />
+                  <circle cx="480" cy="90" r="140" fill="#38BDF8" fill-opacity="0.1" />
+                  <circle cx="110" cy="340" r="160" fill="#10B981" fill-opacity="0.12" />
+                  <circle cx="300" cy="185" r="115" stroke="#FBBF24" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="8 8" fill="none" />
+                  <!-- Орталық Қауіпсіздік Қалқаны -->
+                  <g transform="translate(230, 68)">
+                    <path d="M70 10 L130 34 V86 C130 132 104 166 70 182 C36 166 10 132 10 86 V34 L70 10 Z" fill="url(#shieldGrad)" opacity="0.95" />
+                    <path d="M70 22 L118 41 V85 C118 123 97 151 70 165 C43 151 22 123 22 85 V41 L70 22 Z" fill="#0B2D52" />
+                    <path d="M48 92 L64 108 L95 72" stroke="#34D399" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </g>
+                  <rect x="175" y="266" width="250" height="36" rx="18" fill="#FBBF24" />
+                  <text x="300" y="290" text-anchor="middle" fill="#071E36" font-family="Montserrat, sans-serif" font-weight="800" font-size="16" letter-spacing="1">ҚАУІПСІЗДІК ЕРЕЖЕЛЕРІ</text>
+                  <text x="300" y="330" text-anchor="middle" fill="#E0F2FE" font-family="Inter, sans-serif" font-weight="600" font-size="13">Балалар қауіпсіздігі • Жолда және мектепте сақ бол!</text>
+                </svg>
+
+                <!-- Үстіңгі белгішелер мен Play батырмасы -->
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-navy-950 text-xs font-extrabold uppercase shadow">
+                  Маңызды ақпарат
+                </span>
+                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm text-white flex items-center justify-center">
+                  <i class="fa-brands fa-instagram text-base"></i>
+                </span>
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span class="w-14 h-14 rounded-full bg-white/25 backdrop-blur-md border border-white/50 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                  </span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h2 class="font-display font-extrabold text-xl text-navy-900 group-hover:text-navy-700 mb-2">
+                  Қауіпсіздік ережелері
+                </h2>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  Оқушылардың күнделікті өмірде, жолда және қоғамдық орындарда жеке қауіпсіздігін сақтау жөніндегі пайдалы бейне-нұсқаулықты тамашалаңыз.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between text-navy-800 font-bold text-sm">
+              <span class="group-hover:underline">Бейнероликті көру</span>
+              <span class="w-9 h-9 rounded-full bg-navy-50 group-hover:bg-gold-500 group-hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-play text-xs"></i>
+              </span>
+            </div>
+          </a>
+
+          <!-- 3-ЖАҢАЛЫҚ: БУЛЛИНГҚА ЖОЛ ЖОҚ (Графикалық обложка-иллюстрациямен) -->
+          <a
+            href="https://www.instagram.com/70_school_lyceum/reel/DgM2_qfRPAh/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white rounded-3xl shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-gold-500/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+          >
+            <div>
+              <div class="relative h-80 bg-gradient-to-br from-indigo-950 via-purple-900 to-rose-900 overflow-hidden border-b border-slate-200">
+                <!-- SVG Арнайы графикалық мұқаба (Буллингқа жол жоқ) -->
+                <svg viewBox="0 0 600 400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="antiBullyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#1E1B4B" />
+                      <stop offset="50%" stop-color="#4C1D95" />
+                      <stop offset="100%" stop-color="#881337" />
+                    </linearGradient>
+                    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FB7185" />
+                      <stop offset="100%" stop-color="#E11D48" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="400" fill="url(#antiBullyBg)" />
+                  <circle cx="300" cy="165" r="125" fill="#F43F5E" fill-opacity="0.14" />
+                  <circle cx="300" cy="165" r="95" stroke="#FDA4AF" stroke-opacity="0.3" stroke-width="2" fill="none" />
+                  <circle cx="105" cy="95" r="85" fill="#818CF8" fill-opacity="0.12" />
+                  <circle cx="505" cy="315" r="110" fill="#FB7185" fill-opacity="0.12" />
+
+                  <g transform="translate(230, 82)">
+                    <path d="M70 132 C70 132 16 94 16 54 C16 34 32 20 50 20 C61 20 67 26 70 33 C73 26 79 20 90 20 C108 20 124 34 124 54 C124 94 70 132 70 132 Z" fill="url(#heartGrad)" />
+                    <circle cx="54" cy="64" r="7" fill="#FFF1F2" />
+                    <circle cx="86" cy="64" r="7" fill="#FFF1F2" />
+                    <path d="M52 84 Q70 100 88 84" stroke="#FFF1F2" stroke-width="5" stroke-linecap="round" fill="none" />
+                  </g>
+
+                  <rect x="165" y="258" width="270" height="38" rx="19" fill="#F43F5E" />
+                  <text x="300" y="283" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="17" letter-spacing="1">БУЛЛИНГҚА ЖОЛ ЖОҚ!</text>
+                  <text x="300" y="326" text-anchor="middle" fill="#FFE4E6" font-family="Inter, sans-serif" font-weight="600" font-size="13">Достық • Сыйластық • Қауіпсіз мектеп ортасы</text>
+                </svg>
+
+                <!-- Үстіңгі белгішелер мен Play батырмасы -->
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold uppercase shadow">
+                  Мектеп бастамасы
+                </span>
+                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm text-white flex items-center justify-center">
+                  <i class="fa-brands fa-instagram text-base"></i>
+                </span>
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span class="w-14 h-14 rounded-full bg-white/25 backdrop-blur-md border border-white/50 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                  </span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h2 class="font-display font-extrabold text-xl text-navy-900 group-hover:text-navy-700 mb-2">
+                  Буллингқа жол жоқ
+                </h2>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                  Мектеп ортасында өзара сыйластық, достық пен қауіпсіз психологиялық ахуал қалыптастыруға бағытталған арнайы бейнежоба.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between text-navy-800 font-bold text-sm">
+              <span class="group-hover:underline">Instagram-нан көру</span>
+              <span class="w-9 h-9 rounded-full bg-navy-50 group-hover:bg-gold-500 group-hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-play text-xs"></i>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6-ВКЛАДКА: БАЙЛАНЫС БЕТІ
+         ======================================================================== -->
+    <section id="tab-contact" class="tab-panel">
+      <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+            Кері байланыс
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl">
+            Мектеп байланыс деректері
+          </h1>
+          <p class="text-slate-200 mt-2 max-w-2xl text-base">
+            Сұрақтарыңыз бен ұсыныстарыңыз бойынша қабылдау бөлмесіне хабарласып немесе ресми әлеуметтік желілерімізге жазыла аласыз.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-location-dot text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg text-navy-900">Мекенжайымыз</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Қазақстан Республикасы, Астана қаласы, Алматы ауданы, Темірбек Жүргенов атындағы №70 мектеп-лицей.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-phone text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg text-navy-900">Қабылдау бөлмесі</h3>
+            <p class="text-slate-600 text-sm">
+              Байланыс телефоны:
+            </p>
+            <a href="tel:+77172501531" class="inline-block font-display font-extrabold text-xl text-navy-800 hover:text-gold-600 transition-colors">
+              +7 (7172) 50-15-31
+            </a>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-envelope text-gold-600"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg text-navy-900">Электронды пошта</h3>
+            <p class="text-slate-600 text-sm">
+              Ресми хат-хабарлар үшін:
+            </p>
+            <a href="mailto:info@sl70.edu.kz" class="inline-block font-display font-bold text-base text-navy-800 hover:text-gold-600 break-all transition-colors">
+              info@sl70.edu.kz
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== СУРЕТТІ ҮЛКЕЙТІП КӨРУ МОДАЛДЫ ТЕРЕЗЕСІ (LIGHTBOX) ==================== -->
+  <div
+    id="zoomModal"
+    class="fixed inset-0 z-50 hidden bg-navy-950/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
+    onclick="if(event.target === this) closeZoomModal()"
+  >
+    <div class="w-full max-w-5xl flex items-center justify-between text-white mb-3 px-2">
+      <span class="font-display font-bold text-sm sm:text-base text-gold-400" id="zoomModalTitle">
+        Мектеп формасы мен ережелері
+      </span>
+      <button
+        type="button"
+        onclick="closeZoomModal()"
+        class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors"
+        aria-label="Жабу"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="relative max-w-5xl max-h-[85vh] overflow-auto rounded-2xl bg-white p-1.5 shadow-2xl">
+      <img id="zoomModalImg" src="" alt="Үлкейтілген мектеп формасы" class="max-h-[82vh] w-auto object-contain rounded-xl" />
+    </div>
+  </div>
+
+  <!-- ==================== ТӨМЕНГІ БӨЛІК (FOOTER — МЕКЕНЖАЙ, ТЕЛЕФОН, ПОШТА, ӘЛЕУМЕТТІК ЖЕЛІЛЕР) ==================== -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-navy-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-navy-800/80">
+        <!-- Мектеп туралы қысқаша -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-full bg-white p-1 shrink-0 flex items-center justify-center">
+              <img
+                src="C:\Users\lenov\Music\images (1).png"
+                alt="№70 мектеп-лицей эмблемасы"
+                class="w-full h-full object-contain"
+                onerror="this.onerror=null; this.src='https://placehold.co/100x100/0F2C59/C59B27?text=№70';"
+              />
+            </div>
+            <div>
+              <span class="block text-xs font-bold text-gold-400 uppercase tracking-wider">Астана қаласы</span>
+              <span class="block font-display font-extrabold text-white text-base sm:text-lg leading-snug">
+                Темірбек Жүргенов атындағы №70 мектеп-лицей
+              </span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Сапалы білім, саналы тәрбие және заманауи зияткерлік орта. Болашақ көшбасшыларын бірге тәрбиелейміз!
+          </p>
+        </div>
+
+        <!-- Байланыс деректері -->
+        <div class="lg:col-span-4 space-y-3.5">
+          <h3 class="font-display font-bold text-white text-base uppercase tracking-wider">
+            Байланыс ақпараты
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-gold-400 mt-1 w-4 text-center"></i>
+              <span>Астана қаласы, Алматы ауданы, Темірбек Жүргенов атындағы №70 мектеп-лицей</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-gold-400 w-4 text-center"></i>
+              <a href="tel:+77172501531" class="hover:text-gold-400 transition-colors font-semibold text-white">
+                +7 (7172) 50-15-31
+              </a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-gold-400 w-4 text-center"></i>
+              <a href="mailto:info@sl70.edu.kz" class="hover:text-gold-400 transition-colors">
+                info@sl70.edu.kz
+              </a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-globe text-gold-400 w-4 text-center"></i>
+              <a href="https://sl70.edu.kz/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">
+                sl70.edu.kz
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Ресми әлеуметтік желі аккаунттары -->
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="font-display font-bold text-white text-base uppercase tracking-wider">
+            Ресми парақшаларымыз
+          </h3>
+          <p class="text-xs text-slate-400">
+            Мектеп өміріндегі соңғы жаңалықтар мен бейнероликтерді ресми арналарымыздан бақылаңыз:
+          </p>
+          <div class="flex flex-col gap-2.5">
+            <!-- Instagram -->
+            <a
+              href="https://www.instagram.com/70_school_lyceum/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600 text-white border border-navy-800 transition-all text-sm font-semibold"
+            >
+              <i class="fa-brands fa-instagram text-lg text-pink-400"></i>
+              <span>Instagram</span>
+            </a>
+
+            <!-- TikTok -->
+            <a
+              href="https://www.tiktok.com/@70_school_lyceum"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 text-white border border-navy-800 transition-all text-sm font-semibold"
+            >
+              <i class="fa-brands fa-tiktok text-lg text-cyan-400"></i>
+              <span>TikTok</span>
+            </a>
+
+            <!-- YouTube -->
+            <a
+              href="https://www.youtube.com/results?search_query=70+%D1%88%D0%BA%D0%BE%D0%BB%D0%B0+%D0%BB%D0%B8%D1%86%D0%B5%D0%B9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-red-600 text-white border border-navy-800 transition-all text-sm font-semibold"
+            >
+              <i class="fa-brands fa-youtube text-lg text-red-500"></i>
+              <span>YouTube арнасы</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Авторлық құқық -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>© 2026 Астана қаласы, Темірбек Жүргенов атындағы №70 мектеп-лицей. Барлық құқықтар қорғалған. Сайтты әзірлеуші Әбибұлла Сердалы 11В</p>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="switchTab('about')" class="hover:text-gold-400 transition-colors">Мектеп туралы</button>
+          <button type="button" onclick="switchTab('rules')" class="hover:text-gold-400 transition-colors">Мектеп ережесі</button>
+          <button type="button" onclick="switchTab('news')" class="hover:text-gold-400 transition-colors">Жаңалықтар</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ИНТЕРАКТИВТІ JAVASCRIPT ЛОГИКАСЫ ==================== -->
+  <script>
+    // 1. Вкладкаларды (Tabs) ауыстыру жүйесі (бет төмен түспей, жеке вкладка ашылады)
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      const targetPanel = document.getElementById('tab-' + tabId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      // Барлық навигация батырмаларының белсенді күйін жаңарту
+      const navButtons = document.querySelectorAll('.nav-btn');
+      navButtons.forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.classList.add('bg-navy-800', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-700', 'hover:bg-navy-50', 'hover:text-navy-900');
+        } else {
+          btn.classList.remove('bg-navy-800', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-700', 'hover:bg-navy-50', 'hover:text-navy-900');
+        }
+      });
+
+      // Жаңа вкладкаға өткенде беттің ең басына шығару
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Мобильді ашылмалы мәзірді басқару
+    function toggleMobileMenu(forceState) {
+      const dropdown = document.getElementById('mobileDropdown');
+      const icon = document.getElementById('mobileMenuIcon');
+      const isHidden = dropdown.classList.contains('hidden');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      if (shouldShow) {
+        dropdown.classList.remove('hidden');
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        dropdown.classList.add('hidden');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    // 2. Мектеп формасы мен ережелерінің автоматты + свайп каруселі
+    const slideData = [
+      {
+        src: 'IMG_20261128_120635.jpg',
+        title: 'Мектеп формасына қойылатын талаптар және форма кию ережелері (Қазақша)'
+      },
+      {
+        src: 'IMG_20261128_120652.jpg',
+        title: 'Требования к школьной форме и правила ношения формы (Русский)'
+      },
+      {
+        src: 'IMG_20261128_120704.jpg',
+        title: '№70 мектеп-лицейдің ресми мектеп формасы — Ұл балалар үлгісі'
+      },
+      {
+        src: 'IMG_20261128_120716.jpg',
+        title: '№70 мектеп-лицейдің ресми мектеп формасы — Қыз балалар үлгісі'
+      }
+    ];
+
+    let currentSlideIndex = 0;
+    let autoplayTimer = null;
+    let isAutoplayActive = true;
+
+    function updateCarouselUI() {
+      const track = document.getElementById('carouselTrack');
+      const counter = document.getElementById('slideCounter');
+      const caption = document.getElementById('slideCaption');
+      const thumbBtns = document.querySelectorAll('.thumb-btn');
+
+      if (!track) return;
+
+      track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+      counter.textContent = `${currentSlideIndex + 1} / ${slideData.length}`;
+      caption.textContent = slideData[currentSlideIndex].title;
+
+      thumbBtns.forEach((btn, idx) => {
+        if (idx === currentSlideIndex) {
+          btn.classList.add('border-gold-500', 'ring-2', 'ring-gold-400/50', 'scale-[1.03]');
+          btn.classList.remove('border-slate-200', 'opacity-70');
+        } else {
+          btn.classList.remove('border-gold-500', 'ring-2', 'ring-gold-400/50', 'scale-[1.03]');
+          btn.classList.add('border-slate-200', 'opacity-70');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlideIndex = (currentSlideIndex + 1) % slideData.length;
+      updateCarouselUI();
+    }
+
+    function prevSlide() {
+      currentSlideIndex = (currentSlideIndex - 1 + slideData.length) % slideData.length;
+      updateCarouselUI();
+    }
+
+    function goToSlide(index) {
+      currentSlideIndex = index;
+      updateCarouselUI();
+      if (isAutoplayActive) {
+        restartAutoplay();
+      }
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(() => {
+        nextSlide();
+      }, 4500);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function restartAutoplay() {
+      stopAutoplay();
+      if (isAutoplayActive) {
+        startAutoplay();
+      }
+    }
+
+    function toggleAutoplay() {
+      const icon = document.getElementById('autoplayIcon');
+      const label = document.getElementById('autoplayLabel');
+
+      isAutoplayActive = !isAutoplayActive;
+      if (isAutoplayActive) {
+        startAutoplay();
+        icon.classList.remove('fa-play');
+        icon.classList.add('fa-pause');
+        label.textContent = 'Авто-ауысу қосулы';
+      } else {
+        stopAutoplay();
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-play');
+        label.textContent = 'Авто-ауысу тоқтатылды';
+      }
+    }
+
+    // Свайп (Touch және Mouse drag) қолдауы
+    function initSwipeGestures() {
+      const viewport = document.getElementById('carouselViewport');
+      if (!viewport) return;
+
+      let startX = 0;
+      let isDragging = false;
+
+      viewport.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', (e) => {
+        if (!isDragging) return;
+        const endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 45) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+          restartAutoplay();
+        }
+        isDragging = false;
+      }, { passive: true });
+    }
+
+    // Суретті толық экранда үлкейтіп ашу (Zoom Lightbox)
+    function openZoomModal() {
+      const modal = document.getElementById('zoomModal');
+      const modalImg = document.getElementById('zoomModalImg');
+      const modalTitle = document.getElementById('zoomModalTitle');
+
+      modalImg.src = slideData[currentSlideIndex].src;
+      modalTitle.textContent = slideData[currentSlideIndex].title;
+      modal.classList.remove('hidden');
+      stopAutoplay();
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById('zoomModal');
+      modal.classList.add('hidden');
+      if (isAutoplayActive) {
+        startAutoplay();
+      }
+    }
+
+    // Пернетақта арқылы басқару (Escape және оң/сол батырмалары)
+    document.addEventListener('keydown', (e) => {
+      const zoomModal = document.getElementById('zoomModal');
+      if (!zoomModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeZoomModal();
+        if (e.key === 'ArrowRight') {
+          nextSlide();
+          document.getElementById('zoomModalImg').src = slideData[currentSlideIndex].src;
+          document.getElementById('zoomModalTitle').textContent = slideData[currentSlideIndex].title;
+        }
+        if (e.key === 'ArrowLeft') {
+          prevSlide();
+          document.getElementById('zoomModalImg').src = slideData[currentSlideIndex].src;
+          document.getElementById('zoomModalTitle').textContent = slideData[currentSlideIndex].title;
+        }
+      }
+    });
+
+    // Бет жүктелгенде бастапқы күйді іске қосу
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('about');
+      updateCarouselUI();
+      initSwipeGestures();
+      startAutoplay();
+    });
+  </script>
+</body>
+</html>
